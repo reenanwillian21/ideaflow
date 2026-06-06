@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IdeaFlow — Banco de Ideias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  --ac1:#f5c518;--ac2:#e8a000;--ac3:#ffdd57;
+  --gtx:#4caf7d;--rtx:#e05c5c;--atx:#f5a623;
+  --r:10px;--rr:16px;--tr:all .2s ease;
+}
+[data-theme="dark"]{
+  --bg:#0f0f12;--s1:#17171d;--s2:#1e1e27;--s3:#252530;--s4:#2e2e3a;
+  --bm:#ffffff12;--bh:#ffffff20;
+  --tx:#f0f0f5;--txm:#b0b0be;--txf:#707080;
+  --shdw:0 4px 24px #00000060;
+  --card-text:#f0f0f5;--card-sub:#b0b0be;--card-faint:#707080;
+}
+[data-theme="light"]{
+  --bg:#f4f4f8;--s1:#ffffff;--s2:#f9f9fc;--s3:#f0f0f5;--s4:#e8e8f0;
+  --bm:#00000012;--bh:#00000020;
+  --tx:#1a1a2e;--txm:#4a4a6a;--txf:#8a8aaa;
+  --shdw:0 4px 24px #00000018;
+  --card-text:#1a1a2e;--card-sub:#4a4a6a;--card-faint:#8a8aaa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;transition:var(--tr)}
+/* ── LOGIN ── */
+#login-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999}
+.login-box{background:var(--s1);border:1px solid var(--bm);border-radius:var(--rr);padding:2.5rem;width:380px;box-shadow:var(--shdw)}
+.logo-mark{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;justify-content:center}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--ac1),var(--ac2));border-radius:10px;display:grid;place-items:center;font-size:20px}
+.logo-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--ac1),var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.login-box h2{font-family:'Syne',sans-serif;font-size:16px;font-weight:600;text-align:center;color:var(--txm);margin-bottom:1.5rem}
+.fi{margin-bottom:1rem}
+.fi label{display:block;font-size:12px;font-weight:500;color:var(--txm);margin-bottom:5px}
+.fi input,.fi select,.fi textarea{width:100%;padding:9px 12px;background:var(--s2);border:1px solid var(--bm);border-radius:var(--r);color:var(--tx);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:var(--tr)}
+.fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--ac1)}
+.fi textarea{resize:vertical;min-height:80px}
+.btn{padding:8px 16px;border:none;border-radius:var(--r);cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:var(--tr)}
+.btn.bp{background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#111;font-weight:600}
+.btn.bp:hover{filter:brightness(1.1)}
+.btn.bs{background:var(--s3);color:var(--tx);border:1px solid var(--bm)}
+.btn.bs:hover{background:var(--s4)}
+.btn.bw{background:transparent;color:var(--txm);border:1px solid var(--bm)}
+.btn.bw:hover{background:var(--s2)}
+.btn.bd{background:transparent;color:var(--rtx);border:1px solid var(--rtx)22}
+.btn.bd:hover{background:var(--rtx)15}
+.btn.bg{background:var(--gtx)20;color:var(--gtx);border:1px solid var(--gtx)30}
+.btn.bg:hover{background:var(--gtx)30}
+.btn-full{width:100%;justify-content:center}
+/* ── LAYOUT ── */
+#app{display:none;height:100vh;flex-direction:column}
+.topbar{height:56px;background:var(--s1);border-bottom:1px solid var(--bm);display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0}
+.topbar .logo-mark{margin:0}
+.topbar .logo-name{font-size:17px}
+.topbar .tagline{font-size:11px;color:var(--txf);margin-left:4px;padding-left:12px;border-left:1px solid var(--bm)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.user-chip{background:var(--s2);border:1px solid var(--bm);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--txm);display:flex;align-items:center;gap:6px}
+.nav-bar{background:var(--s1);border-bottom:1px solid var(--bm);display:flex;padding:0 20px;gap:4px;overflow-x:auto;flex-shrink:0}
+.nav-item{padding:10px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--txm);border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:var(--tr)}
+.nav-item:hover{color:var(--tx)}
+.nav-item.active{color:var(--ac1);border-bottom-color:var(--ac1)}
+.main{flex:1;overflow-y:auto;padding:20px}
+.view{display:none}
+.view.active{display:block}
+/* ── HEADER ── */
+.th{display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;flex-wrap:wrap}
+.stl{font-family:'Syne',sans-serif;font-size:18px;font-weight:700}
+.sw{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--bm);border-radius:var(--r);padding:6px 12px;flex:1;max-width:280px}
+.sw input{background:none;border:none;color:var(--tx);font-size:13px;outline:none;width:100%}
+/* ── TABLE ── */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bm)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--s2);padding:10px 14px;text-align:left;font-weight:600;color:var(--txm);font-size:11px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+tbody tr{border-top:1px solid var(--bm);transition:var(--tr)}
+tbody tr:hover{background:var(--s2)}
+td{padding:10px 14px;color:var(--tx);vertical-align:middle}
+/* ── BADGES ── */
+.badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.b-idea{background:#6366f120;color:#818cf8}
+.b-eval{background:#f59e0b20;color:#fbbf24}
+.b-aprov{background:#10b98120;color:#34d399}
+.b-exec{background:#3b82f620;color:#60a5fa}
+.b-conc{background:#8b5cf620;color:#a78bfa}
+.b-rej{background:#ef444420;color:#f87171}
+.b-pausa{background:#6b728020;color:#9ca3af}
+/* ── CARDS DASHBOARD ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:1.5rem}
+.kpi-card{background:var(--s1);border:1px solid var(--bm);border-radius:var(--rr);padding:16px;position:relative;overflow:hidden;transition:var(--tr)}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shdw)}
+.kpi-card .kpi-icon{font-size:28px;position:absolute;right:12px;top:12px;opacity:.15}
+.kpi-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--card-text)}
+.kpi-lbl{font-size:11px;color:var(--card-sub);margin-top:4px;font-weight:500}
+.kpi-card:nth-child(1){background:linear-gradient(135deg,var(--ac2)18,var(--s1))}
+.kpi-card:nth-child(2){background:linear-gradient(135deg,#f59e0b18,var(--s1))}
+.kpi-card:nth-child(3){background:linear-gradient(135deg,#10b98118,var(--s1))}
+.kpi-card:nth-child(4){background:linear-gradient(135deg,#3b82f618,var(--s1))}
+.kpi-card:nth-child(5){background:linear-gradient(135deg,#8b5cf618,var(--s1))}
+/* ── CHARTS ── */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:1.5rem}
+@media(max-width:700px){.charts-grid{grid-template-columns:1fr}}
+.chart-card{background:var(--s1);border:1px solid var(--bm);border-radius:var(--rr);padding:20px}
+.chart-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:16px;color:var(--card-text)}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px}
+.bar-lbl{width:90px;color:var(--card-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.bar-track{flex:1;height:14px;background:var(--s3);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .5s ease}
+.bar-val{width:36px;text-align:right;color:var(--card-text);font-weight:600}
+/* ── KANBAN ── */
+.kbboard{display:flex;gap:14px;overflow-x:auto;padding-bottom:16px;min-height:300px}
+.kbcol{flex:0 0 240px;background:var(--s2);border:1px solid var(--bm);border-radius:var(--rr);display:flex;flex-direction:column;max-height:70vh}
+.kbcol-head{padding:12px 14px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;border-radius:var(--rr) var(--rr) 0 0;letter-spacing:.5px;text-transform:uppercase}
+.kbcol-head .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.kbcol-head .cnt{margin-left:auto;background:var(--s3);border-radius:10px;padding:1px 7px;font-size:11px;color:var(--txm)}
+.kbcol-body{padding:8px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.kbcard{background:var(--s1);border:1px solid var(--bm);border-radius:var(--r);padding:12px;cursor:grab;transition:var(--tr);position:relative;overflow:hidden}
+.kbcard:hover{box-shadow:var(--shdw);transform:translateY(-1px)}
+.kbcard::before{content:'';position:absolute;inset:0;pointer-events:none}
+.kbcard[data-col="todo"]::before{background:linear-gradient(135deg,#ffffff08,transparent)}
+.kbcard[data-col="doing"]::before{background:linear-gradient(135deg,#f5c51808,transparent)}
+.kbcard[data-col="review"]::before{background:linear-gradient(135deg,#8b5cf608,transparent)}
+.kbcard[data-col="done"]::before{background:linear-gradient(135deg,#10b98108,transparent)}
+.kbcard-title{font-size:13px;font-weight:600;color:var(--card-text);margin-bottom:6px;line-height:1.4}
+.kbcard-meta{font-size:11px;color:var(--card-sub);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.kbcard-tag{background:var(--s3);border-radius:5px;padding:2px 6px;color:var(--card-faint);font-size:10px}
+.prog-bar{height:3px;background:var(--s3);border-radius:2px;margin-top:8px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--ac1),var(--ac2));transition:width .3s}
+.kbcol.drag-over{background:var(--ac1)10;border-color:var(--ac1)50}
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:#00000080;z-index:500;display:none;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--s1);border:1px solid var(--bm);border-radius:var(--rr);padding:24px;width:540px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shdw)}
+.modal-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;color:var(--tx)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1.2rem;flex-wrap:wrap}
+.fi-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* ── STAR RATING ── */
+.star-row{display:flex;gap:4px;margin:4px 0}
+.star{font-size:20px;cursor:pointer;color:var(--s4);transition:var(--tr)}
+.star.on{color:var(--ac1)}
+/* ── INNER TABS ── */
+.itabs{display:flex;gap:4px;margin-bottom:1rem;border-bottom:1px solid var(--bm);padding-bottom:0}
+.itab{padding:8px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--txm);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:5px;transition:var(--tr)}
+.itab.active{color:var(--ac1);border-bottom-color:var(--ac1)}
+.ipane{display:none}
+.ipane.active{display:block}
+/* ── EVAL QUEUE ── */
+.eval-card{background:var(--s1);border:1px solid var(--bm);border-radius:var(--rr);padding:20px;margin-bottom:12px}
+.eval-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:6px;color:var(--card-text)}
+.eval-card p{font-size:13px;color:var(--card-sub);margin-bottom:12px;line-height:1.6}
+/* ── REPORT ── */
+.rpt-hero{background:linear-gradient(135deg,var(--ac2)25,var(--s1));border:1px solid var(--bm);border-radius:var(--rr);padding:28px;margin-bottom:20px}
+.rpt-hero h1{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--card-text);margin-bottom:8px}
+.rpt-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--card-sub)}
+.rpt-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:600px){.rpt-kpis{grid-template-columns:1fr 1fr}}
+.rpt-kpi{background:var(--s1);border:1px solid var(--bm);border-radius:var(--r);padding:14px;text-align:center}
+.rpt-kpi-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--card-text)}
+.rpt-kpi-lbl{font-size:11px;color:var(--card-sub);margin-top:3px}
+.rpt-section{background:var(--s1);border:1px solid var(--bm);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.rpt-h2{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--ac1);margin-bottom:10px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.5px}
+.rpt-p{font-size:13px;color:var(--card-sub);line-height:1.8}
+/* ── SETTINGS ── */
+.cfg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.cfg-card{background:var(--s1);border:1px solid var(--bm);border-radius:var(--rr);padding:20px}
+.cfg-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--tx)}
+.tbtn{padding:7px 14px;border:1px solid var(--bm);border-radius:8px;background:var(--s2);color:var(--txm);cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px;transition:var(--tr)}
+.tbtn.on{background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#111;border-color:transparent;font-weight:600}
+/* ── PROGRESS ── */
+.prog-wrap{display:flex;align-items:center;gap:8px}
+.prog-track{flex:1;height:6px;background:var(--s3);border-radius:3px;overflow:hidden}
+.prog-track .prog-fill{height:100%}
+.prog-pct{font-size:11px;color:var(--txm);width:30px;text-align:right}
+/* ── RESPONSÁVEL TAB ── */
+.resp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.resp-card{background:var(--s1);border:1px solid var(--bm);border-radius:var(--rr);padding:18px}
+.resp-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.resp-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--ac1),var(--ac2));display:grid;place-items:center;font-size:14px;font-weight:700;color:#111;flex-shrink:0}
+.resp-name{font-weight:600;font-size:14px;color:var(--card-text)}
+.resp-meta{font-size:11px;color:var(--card-sub)}
+.resp-act-item{background:var(--s2);border:1px solid var(--bm);border-radius:var(--r);padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:var(--tr)}
+.resp-act-item:hover{border-color:var(--ac1)50}
+.resp-act-title{font-size:12px;font-weight:600;color:var(--card-text);margin-bottom:3px}
+.resp-act-meta{font-size:11px;color:var(--card-sub)}
+.filter-bar{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+.filter-sel{padding:7px 12px;background:var(--s2);border:1px solid var(--bm);border-radius:var(--r);color:var(--tx);font-size:13px;outline:none}
+.filter-sel:focus{border-color:var(--ac1)}
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--s1);border:1px solid var(--bm);border-radius:var(--r);padding:12px 18px;font-size:13px;box-shadow:var(--shdw);z-index:9999;transform:translateY(80px);opacity:0;transition:all .3s;color:var(--tx)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.ok{border-left:3px solid var(--gtx)}
+.toast.err{border-left:3px solid var(--rtx)}
+/* ── AUDIT ── */
+.audit-action{font-size:11px;padding:2px 6px;border-radius:4px;background:var(--s3);color:var(--txm)}
+@media print{.topbar,.nav-bar,.no-print{display:none!important}.view{display:block!important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="logo-mark"><div class="logo-icon">💡</div><span class="logo-name">IdeaFlow</span></div>
+    <h2>Banco de Ideias Corporativas</h2>
+    <div class="fi"><label>Usuário</label><input type="text" id="l-user" placeholder="ex: admin" value="admin"></div>
+    <div class="fi"><label>Senha</label><input type="password" id="l-pass" placeholder="••••••" value="admin123" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div id="l-err" style="color:var(--rtx);font-size:12px;margin-bottom:8px;display:none">Usuário ou senha incorretos.</div>
+    <button class="btn bp btn-full" onclick="doLogin()"><i class="ti ti-login"></i> Entrar</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="logo-mark"><div class="logo-icon" style="width:32px;height:32px;font-size:16px">💡</div><span class="logo-name">IdeaFlow</span></div>
+    <span class="tagline">Banco de Ideias</span>
+    <div class="topbar-right">
+      <div class="user-chip"><i class="ti ti-user" style="font-size:12px"></i><span id="usr-display">admin</span></div>
+      <button class="btn bw" style="padding:6px 10px" onclick="doLogout()"><i class="ti ti-logout" style="font-size:14px"></i></button>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <div class="nav-item active" onclick="nav('dashboard')"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+    <div class="nav-item" onclick="nav('ideas')"><i class="ti ti-bulb"></i> Ideias</div>
+    <div class="nav-item" onclick="nav('kanban')"><i class="ti ti-columns-3"></i> Kanban</div>
+    <div class="nav-item" onclick="nav('responsible')"><i class="ti ti-users"></i> Por Responsável</div>
+    <div class="nav-item" onclick="nav('evaluate')"><i class="ti ti-clipboard-check"></i> Avaliação</div>
+    <div class="nav-item" onclick="nav('audit')"><i class="ti ti-shield-check"></i> Auditoria</div>
+    <div class="nav-item" onclick="nav('report')"><i class="ti ti-report"></i> Relatório</div>
+    <div class="nav-item" onclick="nav('settings')"><i class="ti ti-settings"></i> Configurações</div>
+  </div>
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="view active" id="view-dashboard">
+      <div class="th"><div class="stl">Dashboard</div><button class="btn bs" onclick="renderDashboard()"><i class="ti ti-refresh"></i> Atualizar</button></div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="charts-grid">
+        <div class="chart-card"><div class="chart-title">Ideias por Categoria</div><div id="chart-cat"></div></div>
+        <div class="chart-card"><div class="chart-title">Custo vs Retorno (R$)</div><div id="chart-fin"></div></div>
+      </div>
+      <div class="chart-card" style="margin-bottom:16px"><div class="chart-title">Kanban — Distribuição por Coluna</div><div id="chart-kb"></div></div>
+    </div>
+
+    <!-- IDEIAS + ATIVIDADES -->
+    <div class="view" id="view-ideas">
+      <div class="itabs">
+        <div class="itab active" onclick="switchItab('itab-ideas',this)"><i class="ti ti-bulb"></i> Ideias</div>
+        <div class="itab" onclick="switchItab('itab-acts',this)"><i class="ti ti-checklist"></i> Atividades</div>
+      </div>
+      <!-- IDEIAS PANE -->
+      <div class="ipane active" id="itab-ideas">
+        <div class="th">
+          <div class="stl">Ideias</div>
+          <div class="sw"><i class="ti ti-search" style="color:var(--txf)"></i><input id="idea-search" placeholder="Buscar..." oninput="renderIdeas()"></div>
+          <select id="idea-filter-status" class="filter-sel" onchange="renderIdeas()">
+            <option value="">Todos status</option>
+            <option value="ideia">Ideia</option><option value="avaliacao">Avaliação</option>
+            <option value="aprovada">Aprovada</option><option value="em execucao">Em execução</option>
+            <option value="concluida">Concluída</option><option value="rejeitada">Rejeitada</option>
+          </select>
+          <select id="idea-filter-cat" class="filter-sel" onchange="renderIdeas()">
+            <option value="">Todas categorias</option>
+            <option>Processo</option><option>Tecnologia</option><option>Pessoas</option>
+            <option>Produto</option><option>Financeiro</option><option>Outro</option>
+          </select>
+          <button class="btn bp" onclick="openIdeaModal()"><i class="ti ti-plus"></i> Nova ideia</button>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th>Título</th><th>Categoria</th><th>Setor</th><th>Matrícula</th><th>Autor</th><th>Status</th><th>Score</th><th>Progresso</th><th>Data</th><th></th></tr></thead>
+          <tbody id="ideas-body"></tbody>
+        </table></div>
+      </div>
+      <!-- ATIVIDADES PANE -->
+      <div class="ipane" id="itab-acts">
+        <div class="th">
+          <div class="stl">Atividades</div>
+          <div class="sw"><i class="ti ti-search" style="color:var(--txf)"></i><input id="act-search" placeholder="Buscar..." oninput="renderActs()"></div>
+          <select id="act-filter-idea" class="filter-sel" onchange="renderActs()"><option value="">Todas as ideias</option></select>
+          <button class="btn bp" onclick="openActModal(null)"><i class="ti ti-plus"></i> Nova atividade</button>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th>Título</th><th>Ideia vinculada</th><th>Responsável</th><th>Prazo</th><th>Progresso</th><th>Coluna</th><th></th></tr></thead>
+          <tbody id="acts-body"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- KANBAN -->
+    <div class="view" id="view-kanban">
+      <div class="th">
+        <div class="stl">Kanban</div>
+        <select id="kb-filter-idea" class="filter-sel" onchange="renderKanban()"><option value="">Todas as ideias</option></select>
+        <button class="btn bp" onclick="openActModal(null)"><i class="ti ti-plus"></i> Nova atividade</button>
+        <button class="btn bs" onclick="openAddCol()"><i class="ti ti-columns-3"></i> Nova coluna</button>
+      </div>
+      <div class="kbboard" id="kbboard"></div>
+    </div>
+
+    <!-- POR RESPONSÁVEL -->
+    <div class="view" id="view-responsible">
+      <div class="th">
+        <div class="stl">Por Responsável</div>
+        <select id="resp-filter" class="filter-sel" onchange="renderResponsible()">
+          <option value="">Todos os responsáveis</option>
+        </select>
+        <select id="resp-filter-col" class="filter-sel" onchange="renderResponsible()">
+          <option value="">Todas as colunas</option>
+        </select>
+        <button class="btn bs" onclick="renderResponsible()"><i class="ti ti-refresh"></i> Atualizar</button>
+      </div>
+      <div id="resp-content"></div>
+    </div>
+
+    <!-- AVALIAÇÃO -->
+    <div class="view" id="view-evaluate">
+      <div class="th"><div class="stl">Fila de avaliação</div></div>
+      <div id="eval-queue"></div>
+    </div>
+
+    <!-- AUDITORIA -->
+    <div class="view" id="view-audit">
+      <div class="th"><div class="stl">Trilha de auditoria</div><div class="sw"><i class="ti ti-search"></i><input type="text" id="aus" placeholder="Filtrar..." oninput="renderAudit()"></div></div>
+      <div class="tw"><table><thead><tr><th>Data / Hora</th><th>Usuário</th><th>Ação</th><th>Referência</th><th>Detalhes</th></tr></thead><tbody id="audit-body"></tbody></table></div>
+    </div>
+
+    <!-- RELATÓRIO -->
+    <div class="view" id="view-report">
+      <div class="th"><div class="stl">Relatório de Projeto</div></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap" class="no-print">
+        <select id="rpt-sel" class="filter-sel" style="min-width:300px"><option value="">— Selecionar projeto concluído —</option></select>
+        <button class="btn bp" onclick="generateReport()"><i class="ti ti-wand"></i> Gerar relatório</button>
+        <button class="btn bs" onclick="clearReport()"><i class="ti ti-x"></i> Limpar relatório</button>
+        <button class="btn bs" onclick="window.print()"><i class="ti ti-printer"></i> Imprimir</button>
+      </div>
+      <div id="report-body"></div>
+    </div>
+
+    <!-- CONFIGURAÇÕES -->
+    <div class="view" id="view-settings">
+      <div class="th"><div class="stl">Configurações</div></div>
+      <div class="cfg-grid">
+        <div class="cfg-card">
+          <div class="cfg-title"><i class="ti ti-palette" style="color:var(--ac2)"></i> Aparência</div>
+          <div style="font-size:13px;color:var(--txm);margin-bottom:10px">Tema da interface</div>
+          <div style="display:flex;gap:8px">
+            <button class="tbtn on" id="tbtn-dark" onclick="setTheme('dark')"><i class="ti ti-moon"></i> Dark</button>
+            <button class="tbtn" id="tbtn-light" onclick="setTheme('light')"><i class="ti ti-sun"></i> Light</button>
+          </div>
+        </div>
+        <div class="cfg-card">
+          <div class="cfg-title"><i class="ti ti-lock" style="color:var(--ac2)"></i> Alterar senha</div>
+          <div class="fi"><label>Usuário</label><select id="cfg-user"><option value="admin">Administrador (admin)</option><option value="gestor">Ana Souza (gestor)</option><option value="analista">Carlos Lima (analista)</option></select></div>
+          <div class="fi"><label>Senha atual</label><input type="password" id="cfg-old" placeholder="Senha atual"></div>
+          <div class="fi"><label>Nova senha</label><input type="password" id="cfg-new" placeholder="Mínimo 6 caracteres"></div>
+          <div class="fi"><label>Confirmar nova senha</label><input type="password" id="cfg-conf" placeholder="Repita a nova senha"></div>
+          <button class="btn bp" onclick="changePass()"><i class="ti ti-check"></i> Salvar nova senha</button>
+        </div>
+        <div class="cfg-card">
+          <div class="cfg-title"><i class="ti ti-database" style="color:var(--ac2)"></i> Dados</div>
+          <div style="font-size:13px;color:var(--txm);margin-bottom:1rem">Os dados são armazenados localmente neste navegador.</div>
+          <button class="btn bd" onclick="if(confirm('Limpar TODOS os dados?'))resetData()"><i class="ti ti-trash"></i> Limpar localStorage</button>
+        </div>
+        <div class="cfg-card">
+          <div class="cfg-title"><i class="ti ti-info-circle" style="color:var(--ac2)"></i> Sobre</div>
+          <div style="font-size:13px;color:var(--txm);line-height:1.7">
+            <strong style="color:var(--tx)">IdeaFlow v5</strong><br>
+            Sistema de gestão de ideias corporativas.<br>
+            Dados salvos localmente via localStorage.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MODAIS -->
+<!-- Ideia -->
+<div class="overlay" id="modal-idea">
+  <div class="modal">
+    <div class="modal-title"><i class="ti ti-bulb" style="color:var(--ac1)"></i> <span id="modal-idea-title">Nova Ideia</span></div>
+    <input type="hidden" id="idea-id">
+    <div class="fi"><label>Título da ideia *</label><input type="text" id="idea-title" placeholder="Nome da ideia"></div>
+    <div class="fi"><label>Descrição</label><textarea id="idea-desc" placeholder="Descreva o problema e a solução proposta..."></textarea></div>
+    <div class="fi-row">
+      <div class="fi"><label>Categoria</label>
+        <select id="idea-cat"><option>Processo</option><option>Tecnologia</option><option>Pessoas</option><option>Produto</option><option>Financeiro</option><option>Outro</option></select>
+      </div>
+      <div class="fi"><label>Status</label>
+        <select id="idea-status"><option value="ideia">Ideia</option><option value="avaliacao">Avaliação</option><option value="aprovada">Aprovada</option><option value="em execucao">Em execução</option><option value="concluida">Concluída</option><option value="rejeitada">Rejeitada</option></select>
+      </div>
+    </div>
+    <div class="fi-row">
+      <div class="fi"><label>Setor / Área</label><input type="text" id="idea-sector" placeholder="ex: TI, RH, Financeiro..."></div>
+      <div class="fi"><label>Matrícula</label><input type="text" id="idea-matricula" placeholder="ex: 000123"></div>
+    </div>
+    <div class="fi-row">
+      <div class="fi"><label>Autor</label><input type="text" id="idea-author" placeholder="Nome do colaborador"></div>
+      <div class="fi"><label>Responsável</label><input type="text" id="idea-owner" placeholder="Gestor responsável"></div>
+    </div>
+    <div class="fi-row">
+      <div class="fi"><label>Custo estimado (R$)</label><input type="number" id="idea-cost" placeholder="0.00"></div>
+      <div class="fi"><label>Retorno esperado (R$)</label><input type="number" id="idea-roi" placeholder="0.00"></div>
+    </div>
+    <div class="fi"><label>Comentário / Avaliação</label><input type="text" id="idea-comment" placeholder="Observações..."></div>
+    <div class="modal-actions">
+      <button class="btn bw" onclick="closeModal('modal-idea')">Cancelar</button>
+      <button class="btn bp" onclick="saveIdea()"><i class="ti ti-check"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Atividade -->
+<div class="overlay" id="modal-act">
+  <div class="modal">
+    <div class="modal-title"><i class="ti ti-checklist" style="color:var(--ac1)"></i> <span id="modal-act-title">Nova Atividade</span></div>
+    <input type="hidden" id="act-id">
+    <div class="fi"><label>Título *</label><input type="text" id="act-title" placeholder="Título da atividade"></div>
+    <div class="fi"><label>Descrição</label><textarea id="act-desc" placeholder="Descreva a atividade..." style="min-height:60px"></textarea></div>
+    <div class="fi-row">
+      <div class="fi"><label>Responsável</label><input type="text" id="act-assignee" placeholder="Nome do responsável"></div>
+      <div class="fi"><label>Prazo</label><input type="date" id="act-due"></div>
+    </div>
+    <div class="fi-row">
+      <div class="fi"><label>Progresso (%)</label><input type="number" id="act-progress" min="0" max="100" placeholder="0"></div>
+      <div class="fi"><label>Custo (R$)</label><input type="number" id="act-cost" placeholder="0.00"></div>
+    </div>
+    <div class="fi"><label>Ideia vinculada</label><select id="act-idea-link"><option value="">— Nenhuma —</option></select></div>
+    <div class="fi"><label>Coluna Kanban</label><select id="act-col"></select></div>
+    <div class="modal-actions">
+      <button class="btn bw" onclick="closeModal('modal-act')">Cancelar</button>
+      <button class="btn bp" onclick="saveAct()"><i class="ti ti-check"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Column -->
+<div class="overlay" id="modal-col">
+  <div class="modal" style="width:380px">
+    <div class="modal-title"><i class="ti ti-columns-3" style="color:var(--ac1)"></i> Nova Coluna</div>
+    <div class="fi"><label>Nome da coluna</label><input type="text" id="col-name" placeholder="ex: Em validação"></div>
+    <div class="fi"><label>Cor</label><input type="color" id="col-color" value="#6366f1" style="height:38px;padding:4px"></div>
+    <div class="modal-actions">
+      <button class="btn bw" onclick="closeModal('modal-col')">Cancelar</button>
+      <button class="btn bp" onclick="addCol()"><i class="ti ti-plus"></i> Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Avaliação -->
+<div class="overlay" id="modal-eval">
+  <div class="modal">
+    <div class="modal-title"><i class="ti ti-clipboard-check" style="color:var(--ac1)"></i> Avaliar Ideia</div>
+    <input type="hidden" id="eval-id">
+    <div id="eval-idea-info" style="background:var(--s2);border-radius:var(--r);padding:14px;margin-bottom:14px;font-size:13px;color:var(--txm)"></div>
+    <div class="fi"><label>Score (0–20)</label>
+      <div class="star-row" id="eval-stars"></div>
+    </div>
+    <div class="fi"><label>Decisão</label>
+      <select id="eval-decision"><option value="aprovada">Aprovar</option><option value="rejeitada">Rejeitar</option><option value="avaliacao">Manter em avaliação</option></select>
+    </div>
+    <div class="fi"><label>Comentário</label><textarea id="eval-comment" placeholder="Justificativa..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn bw" onclick="closeModal('modal-eval')">Cancelar</button>
+      <button class="btn bp" onclick="saveEval()"><i class="ti ti-check"></i> Salvar avaliação</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detalhe da ideia -->
+<div class="overlay" id="modal-detail">
+  <div class="modal" style="width:600px">
+    <div class="modal-title"><i class="ti ti-bulb" style="color:var(--ac1)"></i> Detalhe da Ideia</div>
+    <div id="detail-body"></div>
+    <div class="modal-actions">
+      <button class="btn bw" onclick="closeModal('modal-detail')">Fechar</button>
+      <button class="btn bs" id="detail-edit-btn"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Atualizar progresso (modal de responsável) -->
+<div class="overlay" id="modal-update-act">
+  <div class="modal" style="width:420px">
+    <div class="modal-title"><i class="ti ti-refresh" style="color:var(--ac1)"></i> Atualizar Atividade</div>
+    <input type="hidden" id="upd-act-id">
+    <div id="upd-act-info" style="background:var(--s2);border-radius:var(--r);padding:12px;margin-bottom:12px;font-size:13px;color:var(--txm)"></div>
+    <div class="fi"><label>Progresso (%)</label><input type="number" id="upd-progress" min="0" max="100"></div>
+    <div class="fi"><label>Coluna Kanban</label><select id="upd-col"></select></div>
+    <div class="fi"><label>Observação</label><input type="text" id="upd-note" placeholder="Comentário sobre o andamento..."></div>
+    <div class="modal-actions">
+      <button class="btn bw" onclick="closeModal('modal-update-act')">Cancelar</button>
+      <button class="btn bp" onclick="saveUpdAct()"><i class="ti ti-check"></i> Atualizar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ─────────────────────────────────────────────────────────────────
+let currentUser = null;
+let evalScore = 0;
+
+const DEFAULT_COLS = [
+  {id:'todo',name:'A fazer',color:'#9ca3af',fixed:true},
+  {id:'doing',name:'Em andamento',color:'#f5c518',fixed:true},
+  {id:'review',name:'Em revisão',color:'#8b5cf6',fixed:true},
+  {id:'done',name:'Concluído',color:'#10b981',fixed:true}
+];
+
+const USERS = {
+  admin:{pass:'admin123',name:'Administrador',role:'admin'},
+  gestor:{pass:'gestor123',name:'Ana Souza',role:'gestor'},
+  analista:{pass:'analista123',name:'Carlos Lima',role:'analista'}
+};
+
+const SEED_IDEAS = [
+  {id:'i1',title:'Chatbot de RH',category:'Tecnologia',sector:'RH',matricula:'001234',desc:'Automatizar respostas de RH via chatbot com IA.',author:'João Silva',owner:'Ana Souza',status:'concluida',score:18,cost:7000,roi:20000,comment:'Excelente impacto esperado.',created:'2025-01-15'},
+  {id:'i2',title:'Dashboard de KPIs',category:'Processo',sector:'TI',matricula:'002345',desc:'Painel centralizado de indicadores em tempo real.',author:'Maria Costa',owner:'Carlos Lima',status:'em execucao',score:15,cost:5000,roi:12000,comment:'Aprovado com ressalvas de prazo.',created:'2025-02-20'},
+  {id:'i3',title:'Treinamento EAD',category:'Pessoas',sector:'T&D',matricula:'003456',desc:'Plataforma de treinamentos online para colaboradores.',author:'Pedro Alves',owner:'Ana Souza',status:'aprovada',score:14,cost:3000,roi:8000,comment:'',created:'2025-03-05'},
+  {id:'i4',title:'Redução de papel',category:'Processo',sector:'Administrativo',matricula:'004567',desc:'Digitalização de processos para eliminar uso de papel.',author:'Lucia Ferreira',owner:'',status:'avaliacao',score:0,cost:1500,roi:4000,comment:'',created:'2025-03-18'},
+  {id:'i5',title:'App de Benefícios',category:'Produto',sector:'RH',matricula:'005678',desc:'App mobile para consulta e gestão de benefícios.',author:'Marcos Lopes',owner:'Carlos Lima',status:'ideia',score:0,cost:0,roi:0,comment:'',created:'2025-04-01'}
+];
+
+const SEED_ACTS = [
+  {id:'a1',title:'Mapear fluxo de perguntas frequentes',desc:'',assignee:'Ana Souza',due:'2025-02-10',progress:100,cost:500,ideaId:'i1',colId:'done'},
+  {id:'a2',title:'Desenvolver bot em Python',desc:'',assignee:'Carlos Lima',due:'2025-03-15',progress:100,cost:3000,ideaId:'i1',colId:'done'},
+  {id:'a3',title:'Integrar ao Teams',desc:'',assignee:'Carlos Lima',due:'2025-04-01',progress:100,cost:2000,ideaId:'i1',colId:'done'},
+  {id:'a4',title:'Levantar fontes de dados',desc:'',assignee:'Ana Souza',due:'2025-03-01',progress:100,cost:800,ideaId:'i2',colId:'done'},
+  {id:'a5',title:'Desenvolver dashboard',desc:'',assignee:'Pedro Alves',due:'2025-04-10',progress:65,cost:3000,ideaId:'i2',colId:'doing'},
+  {id:'a6',title:'Testes de usabilidade',desc:'',assignee:'Ana Souza',due:'2025-05-01',progress:20,cost:500,ideaId:'i2',colId:'todo'}
+];
+
+const SEED_AUDIT = [
+  {ts:'2025-04-01T09:00:00',user:'admin',action:'Criou ideia',ref:'Chatbot de RH',detail:'Status: ideia'},
+  {ts:'2025-04-05T11:30:00',user:'gestor',action:'Avaliou ideia',ref:'Chatbot de RH',detail:'Score: 18/20 — Aprovada'}
+];
+
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch{return def}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+function getData(){
+  return {
+    ideas: load('if_ideas', SEED_IDEAS),
+    acts:  load('if_acts',  SEED_ACTS),
+    cols:  load('if_cols',  DEFAULT_COLS),
+    audit: load('if_audit', SEED_AUDIT),
+    users: load('if_users', USERS)
+  };
+}
+
+function saveIdeas(ideas){save('if_ideas',ideas)}
+function saveActs(acts){save('if_acts',acts)}
+function saveCols(cols){save('if_cols',cols)}
+function saveAudit(audit){save('if_audit',audit)}
+function saveUsers(users){save('if_users',users)}
+
+function addAudit(action,ref,detail){
+  const audit = load('if_audit', SEED_AUDIT);
+  audit.unshift({ts:new Date().toISOString(),user:currentUser,action,ref,detail});
+  saveAudit(audit.slice(0,200));
+}
+
+// ─── AUTH ───────────────────────────────────────────────────────────────────
+function doLogin(){
+  const u=document.getElementById('l-user').value.trim();
+  const p=document.getElementById('l-pass').value;
+  const users=load('if_users',USERS);
+  if(users[u]&&users[u].pass===p){
+    currentUser=u;
+    document.getElementById('usr-display').textContent=users[u].name||u;
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('app').style.display='flex';
+    document.getElementById('l-err').style.display='none';
+    const theme=localStorage.getItem('if_theme')||'dark';
+    setTheme(theme,true);
+    renderDashboard();
+  } else {
+    document.getElementById('l-err').style.display='block';
+  }
+}
+
+function doLogout(){
+  currentUser=null;
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('app').style.display='none';
+}
+
+// ─── NAV ────────────────────────────────────────────────────────────────────
+function nav(id){
+  document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('view-'+id).classList.add('active');
+  const renders={dashboard:renderDashboard,ideas:()=>{renderIdeas();renderActs();populateActIdeaFilter();},
+    kanban:()=>{renderKanban();populateKbFilter();},
+    responsible:()=>{populateRespFilters();renderResponsible();},
+    evaluate:renderEval,audit:renderAudit,report:populateRptSel,settings:syncThemeBtns};
+  if(renders[id])renders[id]();
+}
+
+function switchItab(paneId,btn){
+  document.querySelectorAll('.itab').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.ipane').forEach(e=>e.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(paneId).classList.add('active');
+  if(paneId==='itab-acts'){renderActs();populateActIdeaFilter();}
+  else renderIdeas();
+}
+
+// ─── THEME ──────────────────────────────────────────────────────────────────
+function setTheme(t,silent){
+  document.documentElement.setAttribute('data-theme',t);
+  localStorage.setItem('if_theme',t);
+  syncThemeBtns();
+  if(!silent)toast('Tema '+(t==='dark'?'escuro':'claro')+' ativado','ok');
+}
+function syncThemeBtns(){
+  const t=localStorage.getItem('if_theme')||'dark';
+  document.getElementById('tbtn-dark').classList.toggle('on',t==='dark');
+  document.getElementById('tbtn-light').classList.toggle('on',t==='light');
+}
+
+// ─── TOAST ──────────────────────────────────────────────────────────────────
+function toast(msg,type='ok'){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className='toast '+type+' show';
+  setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// ─── MODALS ─────────────────────────────────────────────────────────────────
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+
+// ─── HELPERS ────────────────────────────────────────────────────────────────
+function uid(){return 'x'+Math.random().toString(36).substr(2,9)}
+function fmtDate(d){if(!d)return'—';const p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function fmtMoney(v){return'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:0})}
+function initials(n){return(n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().substr(0,2)}
+
+const STATUS_BADGE={
+  'ideia':'<span class="badge b-idea">Ideia</span>',
+  'avaliacao':'<span class="badge b-eval">Avaliação</span>',
+  'aprovada':'<span class="badge b-aprov">Aprovada</span>',
+  'em execucao':'<span class="badge b-exec">Em execução</span>',
+  'concluida':'<span class="badge b-conc">Concluída</span>',
+  'rejeitada':'<span class="badge b-rej">Rejeitada</span>'
+};
+
+function progressBar(p,color){
+  const c=color||'linear-gradient(90deg,var(--ac1),var(--ac2))';
+  return`<div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:${p||0}%;background:${c}"></div></div><span class="prog-pct">${p||0}%</span></div>`;
+}
+
+function getIdeaProgress(ideaId,acts){
+  const linked=acts.filter(a=>a.ideaId===ideaId);
+  if(!linked.length)return 0;
+  return Math.round(linked.reduce((s,a)=>s+(Number(a.progress)||0),0)/linked.length);
+}
+
+function getCol(colId){
+  const cols=load('if_cols',DEFAULT_COLS);
+  return cols.find(c=>c.id===colId)||{name:'—',color:'#999'};
+}
+
+// ─── DASHBOARD ──────────────────────────────────────────────────────────────
+function renderDashboard(){
+  const {ideas,acts,cols}=getData();
+  const total=ideas.length;
+  const inExec=ideas.filter(i=>i.status==='em execucao').length;
+  const done=ideas.filter(i=>i.status==='concluida').length;
+  const aprov=ideas.filter(i=>i.status==='aprovada').length;
+  const totalActs=acts.length;
+
+  const kpiGrid=document.getElementById('kpi-grid');
+  kpiGrid.innerHTML=`
+    <div class="kpi-card"><div class="kpi-icon">💡</div><div class="kpi-val">${total}</div><div class="kpi-lbl">Total de Ideias</div></div>
+    <div class="kpi-card"><div class="kpi-icon">⚙️</div><div class="kpi-val">${inExec}</div><div class="kpi-lbl">Em Execução</div></div>
+    <div class="kpi-card"><div class="kpi-icon">✅</div><div class="kpi-val">${done}</div><div class="kpi-lbl">Concluídas</div></div>
+    <div class="kpi-card"><div class="kpi-icon">📋</div><div class="kpi-val">${aprov}</div><div class="kpi-lbl">Aprovadas</div></div>
+    <div class="kpi-card"><div class="kpi-icon">🎯</div><div class="kpi-val">${totalActs}</div><div class="kpi-lbl">Atividades</div></div>
+  `;
+
+  // Chart categorias
+  const cats={};
+  ideas.forEach(i=>{cats[i.category]=(cats[i.category]||0)+1});
+  const maxCat=Math.max(...Object.values(cats),1);
+  document.getElementById('chart-cat').innerHTML=Object.entries(cats).map(([k,v])=>`
+    <div class="bar-row">
+      <div class="bar-lbl">${k}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${v/maxCat*100}%;background:linear-gradient(90deg,var(--ac1),var(--ac2))"></div></div>
+      <div class="bar-val">${v}</div>
+    </div>`).join('')||'<div style="color:var(--txf);font-size:13px">Sem dados</div>';
+
+  // Chart financeiro
+  const fin=ideas.filter(i=>i.status==='concluida'||i.status==='em execucao');
+  const maxFin=Math.max(...fin.map(i=>Math.max(Number(i.cost||0),Number(i.roi||0))),1);
+  document.getElementById('chart-fin').innerHTML=fin.length?fin.slice(0,5).map(i=>`
+    <div style="margin-bottom:10px"><div style="font-size:11px;color:var(--card-sub);margin-bottom:3px">${i.title.substr(0,28)}</div>
+    <div class="bar-row" style="margin:0"><div class="bar-lbl" style="font-size:10px;color:var(--card-faint)">Custo</div><div class="bar-track"><div class="bar-fill" style="width:${Number(i.cost||0)/maxFin*100}%;background:var(--rtx)"></div></div><div class="bar-val" style="font-size:10px">${fmtMoney(i.cost)}</div></div>
+    <div class="bar-row" style="margin:0"><div class="bar-lbl" style="font-size:10px;color:var(--card-faint)">Retorno</div><div class="bar-track"><div class="bar-fill" style="width:${Number(i.roi||0)/maxFin*100}%;background:var(--gtx)"></div></div><div class="bar-val" style="font-size:10px">${fmtMoney(i.roi)}</div></div>
+    </div>`).join(''):'<div style="color:var(--txf);font-size:13px">Sem projetos concluídos/em execução</div>';
+
+  // Chart kanban
+  const kbCount={};
+  cols.forEach(c=>{kbCount[c.id]=0});
+  acts.forEach(a=>{if(kbCount[a.colId]!==undefined)kbCount[a.colId]++; else kbCount[a.colId]=(kbCount[a.colId]||0)+1;});
+  const maxKb=Math.max(...Object.values(kbCount),1);
+  document.getElementById('chart-kb').innerHTML=cols.map(c=>`
+    <div class="bar-row">
+      <div class="bar-lbl">${c.name}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(kbCount[c.id]||0)/maxKb*100}%;background:${c.color}"></div></div>
+      <div class="bar-val">${kbCount[c.id]||0}</div>
+    </div>`).join('');
+}
+
+// ─── IDEIAS ─────────────────────────────────────────────────────────────────
+function openIdeaModal(id){
+  const {ideas}=getData();
+  const idea=id?ideas.find(i=>i.id===id):null;
+  document.getElementById('modal-idea-title').textContent=idea?'Editar Ideia':'Nova Ideia';
+  document.getElementById('idea-id').value=idea?.id||'';
+  document.getElementById('idea-title').value=idea?.title||'';
+  document.getElementById('idea-desc').value=idea?.desc||'';
+  document.getElementById('idea-cat').value=idea?.category||'Processo';
+  document.getElementById('idea-status').value=idea?.status||'ideia';
+  document.getElementById('idea-sector').value=idea?.sector||'';
+  document.getElementById('idea-matricula').value=idea?.matricula||'';
+  document.getElementById('idea-author').value=idea?.author||'';
+  document.getElementById('idea-owner').value=idea?.owner||'';
+  document.getElementById('idea-cost').value=idea?.cost||'';
+  document.getElementById('idea-roi').value=idea?.roi||'';
+  document.getElementById('idea-comment').value=idea?.comment||'';
+  openModal('modal-idea');
+}
+
+function saveIdea(){
+  const t=document.getElementById('idea-title').value.trim();
+  if(!t)return toast('Título obrigatório','err');
+  const ideas=load('if_ideas',SEED_IDEAS);
+  const existId=document.getElementById('idea-id').value;
+  const obj={
+    id:existId||uid(),title:t,
+    desc:document.getElementById('idea-desc').value,
+    category:document.getElementById('idea-cat').value,
+    status:document.getElementById('idea-status').value,
+    sector:document.getElementById('idea-sector').value,
+    matricula:document.getElementById('idea-matricula').value,
+    author:document.getElementById('idea-author').value,
+    owner:document.getElementById('idea-owner').value,
+    cost:document.getElementById('idea-cost').value,
+    roi:document.getElementById('idea-roi').value,
+    comment:document.getElementById('idea-comment').value,
+    score:existId?(ideas.find(i=>i.id===existId)?.score||0):0,
+    created:existId?(ideas.find(i=>i.id===existId)?.created||new Date().toISOString().substr(0,10)):new Date().toISOString().substr(0,10)
+  };
+  if(existId){const idx=ideas.findIndex(i=>i.id===existId);ideas[idx]=obj;addAudit('Editou ideia',obj.title,'Status: '+obj.status);}
+  else{ideas.push(obj);addAudit('Criou ideia',obj.title,'Setor: '+(obj.sector||'—')+' | Matrícula: '+(obj.matricula||'—'));}
+  saveIdeas(ideas);closeModal('modal-idea');renderIdeas();toast('Ideia salva!','ok');
+}
+
+function deleteIdea(id){
+  if(!confirm('Excluir esta ideia?'))return;
+  const ideas=load('if_ideas',SEED_IDEAS).filter(i=>i.id!==id);
+  saveIdeas(ideas);renderIdeas();addAudit('Excluiu ideia',id,'');toast('Ideia excluída','ok');
+}
+
+function restoreIdea(id){
+  const ideas=load('if_ideas',SEED_IDEAS);
+  const idx=ideas.findIndex(i=>i.id===id);
+  if(idx>-1){ideas[idx].status='ideia';saveIdeas(ideas);renderIdeas();toast('Ideia restaurada','ok');addAudit('Restaurou ideia',ideas[idx].title,'');}
+}
+
+function renderIdeas(){
+  const {ideas,acts}=getData();
+  const q=(document.getElementById('idea-search')?.value||'').toLowerCase();
+  const fs=document.getElementById('idea-filter-status')?.value||'';
+  const fc=document.getElementById('idea-filter-cat')?.value||'';
+  const filtered=ideas.filter(i=>{
+    if(fs&&i.status!==fs)return false;
+    if(fc&&i.category!==fc)return false;
+    if(q&&!i.title.toLowerCase().includes(q)&&!(i.author||'').toLowerCase().includes(q)&&!(i.sector||'').toLowerCase().includes(q))return false;
+    return true;
+  });
+  const body=document.getElementById('ideas-body');
+  body.innerHTML=filtered.map(i=>{
+    const prog=getIdeaProgress(i.id,acts);
+    const isRej=i.status==='rejeitada';
+    return`<tr>
+      <td><strong style="cursor:pointer;color:var(--tx)" onclick="showIdeaDetail('${i.id}')">${i.title}</strong><br><span style="font-size:11px;color:var(--txf)">${i.desc?i.desc.substr(0,50)+'…':''}</span></td>
+      <td><span class="badge" style="background:var(--s3);color:var(--txm)">${i.category}</span></td>
+      <td style="color:var(--txm)">${i.sector||'—'}</td>
+      <td style="color:var(--txm)">${i.matricula||'—'}</td>
+      <td style="color:var(--txm)">${i.author||'—'}</td>
+      <td>${STATUS_BADGE[i.status]||i.status}</td>
+      <td>${i.score?`<span style="color:var(--ac1);font-weight:700">${i.score}/20</span>`:'—'}</td>
+      <td>${progressBar(prog)}</td>
+      <td style="color:var(--txf);font-size:12px">${fmtDate(i.created)}</td>
+      <td><div style="display:flex;gap:4px">
+        <button class="btn bw" style="padding:4px 8px" onclick="openIdeaModal('${i.id}')"><i class="ti ti-edit" style="font-size:13px"></i></button>
+        ${isRej
+          ?`<button class="btn bg" style="padding:4px 8px" onclick="restoreIdea('${i.id}')"><i class="ti ti-refresh" style="font-size:13px"></i></button>`
+          :`<button class="btn bd" style="padding:4px 8px" onclick="deleteIdea('${i.id}')"><i class="ti ti-trash" style="font-size:13px"></i></button>`
+        }
+      </div></td>
+    </tr>`;
+  }).join('')||`<tr><td colspan="10" style="text-align:center;color:var(--txf);padding:24px">Nenhuma ideia encontrada.</td></tr>`;
+}
+
+function showIdeaDetail(id){
+  const {ideas,acts}=getData();
+  const i=ideas.find(x=>x.id===id);
+  if(!i)return;
+  const prog=getIdeaProgress(id,acts);
+  const linked=acts.filter(a=>a.ideaId===id);
+  document.getElementById('detail-body').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+      <div><span style="font-size:11px;color:var(--txm)">Status</span><div style="margin-top:4px">${STATUS_BADGE[i.status]||i.status}</div></div>
+      <div><span style="font-size:11px;color:var(--txm)">Categoria</span><div style="margin-top:4px;font-size:13px;color:var(--tx)">${i.category}</div></div>
+      <div><span style="font-size:11px;color:var(--txm)">Setor</span><div style="margin-top:4px;font-size:13px;color:var(--tx)">${i.sector||'—'}</div></div>
+      <div><span style="font-size:11px;color:var(--txm)">Matrícula</span><div style="margin-top:4px;font-size:13px;color:var(--tx)">${i.matricula||'—'}</div></div>
+      <div><span style="font-size:11px;color:var(--txm)">Autor</span><div style="margin-top:4px;font-size:13px;color:var(--tx)">${i.author||'—'}</div></div>
+      <div><span style="font-size:11px;color:var(--txm)">Responsável</span><div style="margin-top:4px;font-size:13px;color:var(--tx)">${i.owner||'—'}</div></div>
+      <div><span style="font-size:11px;color:var(--txm)">Custo</span><div style="margin-top:4px;font-size:13px;color:var(--atx)">${fmtMoney(i.cost)}</div></div>
+      <div><span style="font-size:11px;color:var(--txm)">Retorno</span><div style="margin-top:4px;font-size:13px;color:var(--gtx)">${fmtMoney(i.roi)}</div></div>
+    </div>
+    ${i.desc?`<div style="margin-bottom:12px"><span style="font-size:11px;color:var(--txm)">Descrição</span><div style="margin-top:4px;font-size:13px;color:var(--tx);line-height:1.6">${i.desc}</div></div>`:''}
+    ${i.comment?`<div style="margin-bottom:12px"><span style="font-size:11px;color:var(--txm)">Avaliação</span><div style="margin-top:4px;font-size:13px;color:var(--txm);font-style:italic">"${i.comment}"</div></div>`:''}
+    <div style="margin-bottom:8px"><span style="font-size:11px;color:var(--txm)">Progresso geral</span>${progressBar(prog)}</div>
+    ${linked.length?`<div style="margin-top:12px"><span style="font-size:11px;color:var(--txm)">Atividades vinculadas</span><div style="margin-top:6px;display:flex;flex-direction:column;gap:6px">
+    ${linked.map(a=>{const c=getCol(a.colId);return`<div style="background:var(--s2);border-radius:var(--r);padding:9px 12px;border-left:2px solid ${c.color}"><div style="font-size:12px;font-weight:600;color:var(--tx)">${a.title}</div><div style="font-size:11px;color:var(--txm);margin-top:2px">${c.name} · ${a.progress||0}%${a.assignee?' · '+a.assignee:''}</div></div>`;}).join('')}
+    </div></div>`:''}
+  `;
+  const editBtn=document.getElementById('detail-edit-btn');
+  editBtn.innerHTML=`<i class="ti ti-edit"></i> Editar`;
+  editBtn.onclick=()=>{closeModal('modal-detail');openIdeaModal(id)};
+  if(i.status==='rejeitada'){
+    const restBtn=document.createElement('button');
+    restBtn.className='btn bg';restBtn.innerHTML='<i class="ti ti-refresh"></i> Restaurar';
+    restBtn.onclick=()=>{closeModal('modal-detail');restoreIdea(id)};
+    document.querySelector('#modal-detail .modal-actions').appendChild(restBtn);
+  }
+  openModal('modal-detail');
+}
+
+// ─── ATIVIDADES ──────────────────────────────────────────────────────────────
+function populateActIdeaFilter(){
+  const {ideas}=getData();
+  const sel=document.getElementById('act-filter-idea');
+  sel.innerHTML='<option value="">Todas as ideias</option>'+ideas.map(i=>`<option value="${i.id}">${i.title}</option>`).join('');
+}
+
+function openActModal(id){
+  const {acts,ideas,cols}=getData();
+  const act=id?acts.find(a=>a.id===id):null;
+  document.getElementById('modal-act-title').textContent=act?'Editar Atividade':'Nova Atividade';
+  document.getElementById('act-id').value=act?.id||'';
+  document.getElementById('act-title').value=act?.title||'';
+  document.getElementById('act-desc').value=act?.desc||'';
+  document.getElementById('act-assignee').value=act?.assignee||'';
+  document.getElementById('act-due').value=act?.due||'';
+  document.getElementById('act-progress').value=act?.progress||0;
+  document.getElementById('act-cost').value=act?.cost||'';
+  const linkSel=document.getElementById('act-idea-link');
+  linkSel.innerHTML='<option value="">— Nenhuma —</option>'+ideas.filter(i=>['aprovada','em execucao','concluida'].includes(i.status)).map(i=>`<option value="${i.id}">${i.title}</option>`).join('');
+  linkSel.value=act?.ideaId||'';
+  const colSel=document.getElementById('act-col');
+  colSel.innerHTML=cols.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  colSel.value=act?.colId||'todo';
+  openModal('modal-act');
+}
+
+function saveAct(){
+  const t=document.getElementById('act-title').value.trim();
+  if(!t)return toast('Título obrigatório','err');
+  const acts=load('if_acts',SEED_ACTS);
+  const existId=document.getElementById('act-id').value;
+  const ideaId=document.getElementById('act-idea-link').value;
+  const colId=document.getElementById('act-col').value;
+  const prog=Number(document.getElementById('act-progress').value)||0;
+  const obj={
+    id:existId||uid(),title:t,desc:document.getElementById('act-desc').value,
+    assignee:document.getElementById('act-assignee').value,
+    due:document.getElementById('act-due').value,
+    progress:prog,cost:document.getElementById('act-cost').value,
+    ideaId,colId
+  };
+  if(existId){const idx=acts.findIndex(a=>a.id===existId);acts[idx]=obj;}
+  else acts.push(obj);
+  saveActs(acts);
+  // se col=done, progress=100
+  if(colId==='done'&&prog<100){obj.progress=100;if(existId){const idx=acts.findIndex(a=>a.id===existId);acts[idx]=obj;saveActs(acts);}}
+  // promover ideia
+  if(ideaId){
+    const ideas=load('if_ideas',SEED_IDEAS);
+    const iIdx=ideas.findIndex(i=>i.id===ideaId);
+    if(iIdx>-1&&ideas[iIdx].status==='aprovada'){ideas[iIdx].status='em execucao';saveIdeas(ideas);}
+  }
+  addAudit(existId?'Editou atividade':'Criou atividade',t,'Responsável: '+(obj.assignee||'—'));
+  closeModal('modal-act');renderActs();if(document.getElementById('view-kanban').classList.contains('active'))renderKanban();
+  toast('Atividade salva!','ok');
+}
+
+function deleteAct(id){
+  if(!confirm('Excluir atividade?'))return;
+  const acts=load('if_acts',SEED_ACTS).filter(a=>a.id!==id);
+  saveActs(acts);renderActs();if(document.getElementById('view-kanban').classList.contains('active'))renderKanban();
+  toast('Atividade excluída','ok');
+}
+
+function renderActs(){
+  const {acts,ideas}=getData();
+  const q=(document.getElementById('act-search')?.value||'').toLowerCase();
+  const fi=document.getElementById('act-filter-idea')?.value||'';
+  const filtered=acts.filter(a=>{
+    if(fi&&a.ideaId!==fi)return false;
+    if(q&&!a.title.toLowerCase().includes(q)&&!(a.assignee||'').toLowerCase().includes(q))return false;
+    return true;
+  });
+  const body=document.getElementById('acts-body');
+  body.innerHTML=filtered.map(a=>{
+    const idea=ideas.find(i=>i.id===a.ideaId);
+    const col=getCol(a.colId);
+    return`<tr>
+      <td><strong style="color:var(--tx)">${a.title}</strong></td>
+      <td>${idea?`<span style="color:var(--txm);font-size:12px">${idea.title}</span>`:'<span style="color:var(--txf)">—</span>'}</td>
+      <td style="color:var(--txm)">${a.assignee||'—'}</td>
+      <td style="color:var(--txf);font-size:12px">${fmtDate(a.due)}</td>
+      <td>${progressBar(a.progress)}</td>
+      <td><span class="badge" style="background:${col.color}20;color:${col.color}">${col.name}</span></td>
+      <td><div style="display:flex;gap:4px">
+        <button class="btn bw" style="padding:4px 8px" onclick="openActModal('${a.id}')"><i class="ti ti-edit" style="font-size:13px"></i></button>
+        <button class="btn bd" style="padding:4px 8px" onclick="deleteAct('${a.id}')"><i class="ti ti-trash" style="font-size:13px"></i></button>
+      </div></td>
+    </tr>`;
+  }).join('')||`<tr><td colspan="7" style="text-align:center;color:var(--txf);padding:24px">Nenhuma atividade encontrada.</td></tr>`;
+}
+
+// ─── KANBAN ──────────────────────────────────────────────────────────────────
+function populateKbFilter(){
+  const {ideas}=getData();
+  const sel=document.getElementById('kb-filter-idea');
+  sel.innerHTML='<option value="">Todas as ideias</option>'+ideas.map(i=>`<option value="${i.id}">${i.title}</option>`).join('');
+}
+
+function renderKanban(){
+  const {acts,cols}=getData();
+  const fi=document.getElementById('kb-filter-idea')?.value||'';
+  const filteredActs=fi?acts.filter(a=>a.ideaId===fi):acts;
+  const board=document.getElementById('kbboard');
+  board.innerHTML=cols.map(col=>`
+    <div class="kbcol" id="col-${col.id}" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropCard(event,'${col.id}')">
+      <div class="kbcol-head" style="border-bottom:2px solid ${col.color}20">
+        <div class="dot" style="background:${col.color}"></div>
+        <span style="color:var(--card-text)">${col.name}</span>
+        <span class="cnt">${filteredActs.filter(a=>a.colId===col.id).length}</span>
+        ${!col.fixed?`<button style="margin-left:4px;background:none;border:none;color:var(--txf);cursor:pointer;font-size:12px" onclick="deleteCol('${col.id}')"><i class="ti ti-x"></i></button>`:''}
+      </div>
+      <div class="kbcol-body">
+        ${filteredActs.filter(a=>a.colId===col.id).map(a=>`
+          <div class="kbcard" draggable="true" data-id="${a.id}" data-col="${col.id}" ondragstart="dragStart(event)">
+            <div class="kbcard-title">${a.title}</div>
+            <div class="kbcard-meta">
+              ${a.assignee?`<span><i class="ti ti-user" style="font-size:10px"></i> ${a.assignee}</span>`:''}
+              ${a.due?`<span class="kbcard-tag"><i class="ti ti-calendar" style="font-size:10px"></i> ${fmtDate(a.due)}</span>`:''}
+            </div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${a.progress||0}%"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+              <span style="font-size:10px;color:var(--card-faint)">${a.progress||0}%</span>
+              <button class="btn bw" style="padding:2px 6px;font-size:10px" onclick="openActModal('${a.id}')"><i class="ti ti-edit" style="font-size:10px"></i></button>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+let dragId=null;
+function dragStart(e){dragId=e.currentTarget.dataset.id;}
+function dropCard(e,colId){
+  e.preventDefault();
+  document.querySelectorAll('.kbcol').forEach(c=>c.classList.remove('drag-over'));
+  if(!dragId)return;
+  const acts=load('if_acts',SEED_ACTS);
+  const idx=acts.findIndex(a=>a.id===dragId);
+  if(idx>-1){
+    acts[idx].colId=colId;
+    if(colId==='done')acts[idx].progress=100;
+    saveActs(acts);addAudit('Moveu atividade',acts[idx].title,'Para: '+getCol(colId).name);
+    renderKanban();
+    if(document.getElementById('view-responsible').classList.contains('active'))renderResponsible();
+  }
+  dragId=null;
+}
+
+function openAddCol(){openModal('modal-col')}
+function addCol(){
+  const name=document.getElementById('col-name').value.trim();
+  if(!name)return toast('Nome obrigatório','err');
+  const cols=load('if_cols',DEFAULT_COLS);
+  cols.push({id:uid(),name,color:document.getElementById('col-color').value,fixed:false});
+  saveCols(cols);closeModal('modal-col');renderKanban();toast('Coluna adicionada','ok');
+}
+function deleteCol(id){
+  if(!confirm('Excluir coluna? Atividades vão para "A fazer".'))return;
+  const cols=load('if_cols',DEFAULT_COLS).filter(c=>c.id!==id);
+  saveCols(cols);
+  const acts=load('if_acts',SEED_ACTS).map(a=>a.colId===id?{...a,colId:'todo'}:a);
+  saveActs(acts);renderKanban();toast('Coluna excluída','ok');
+}
+
+// ─── POR RESPONSÁVEL ─────────────────────────────────────────────────────────
+function populateRespFilters(){
+  const {acts,cols}=getData();
+  const assignees=[...new Set(acts.map(a=>a.assignee).filter(Boolean))].sort();
+  const rSel=document.getElementById('resp-filter');
+  rSel.innerHTML='<option value="">Todos os responsáveis</option>'+assignees.map(a=>`<option value="${a}">${a}</option>`).join('');
+  const cSel=document.getElementById('resp-filter-col');
+  cSel.innerHTML='<option value="">Todas as colunas</option>'+cols.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+}
+
+function renderResponsible(){
+  const {acts,ideas,cols}=getData();
+  const filterResp=document.getElementById('resp-filter')?.value||'';
+  const filterCol=document.getElementById('resp-filter-col')?.value||'';
+
+  // agrupar por responsável
+  let filteredActs=acts;
+  if(filterCol)filteredActs=filteredActs.filter(a=>a.colId===filterCol);
+  if(filterResp)filteredActs=filteredActs.filter(a=>a.assignee===filterResp);
+
+  const byResp={};
+  filteredActs.forEach(a=>{
+    const key=a.assignee||'Sem responsável';
+    if(!byResp[key])byResp[key]=[];
+    byResp[key].push(a);
+  });
+
+  const container=document.getElementById('resp-content');
+  if(!Object.keys(byResp).length){
+    container.innerHTML='<div style="text-align:center;color:var(--txf);padding:40px">Nenhuma atividade encontrada para os filtros selecionados.</div>';
+    return;
+  }
+
+  container.innerHTML=`<div class="resp-grid">${Object.entries(byResp).map(([name,respActs])=>{
+    const done=respActs.filter(a=>a.colId==='done').length;
+    const avgProg=respActs.length?Math.round(respActs.reduce((s,a)=>s+(Number(a.progress)||0),0)/respActs.length):0;
+    return`<div class="resp-card">
+      <div class="resp-header">
+        <div class="resp-avatar">${initials(name)}</div>
+        <div>
+          <div class="resp-name">${name}</div>
+          <div class="resp-meta">${respActs.length} atividade(s) · ${done} concluída(s) · ${avgProg}% médio</div>
+        </div>
+      </div>
+      ${progressBar(avgProg,'linear-gradient(90deg,var(--ac1),var(--ac2))')}
+      <div style="margin-top:12px">
+        ${respActs.map(a=>{
+          const col=getCol(a.colId);
+          const idea=ideas.find(i=>i.id===a.ideaId);
+          return`<div class="resp-act-item" onclick="openUpdAct('${a.id}')">
+            <div class="resp-act-title">${a.title}</div>
+            <div class="resp-act-meta">
+              <span class="badge" style="background:${col.color}20;color:${col.color};padding:2px 6px;font-size:10px">${col.name}</span>
+              ${idea?`<span style="margin-left:6px;color:var(--card-faint);font-size:10px">${idea.title.substr(0,24)}</span>`:''}
+              <span style="margin-left:6px;color:var(--card-faint);font-size:10px">${a.progress||0}%</span>
+              ${a.due?`<span style="margin-left:6px;color:var(--card-faint);font-size:10px">📅 ${fmtDate(a.due)}</span>`:''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function openUpdAct(id){
+  const {acts,cols}=getData();
+  const act=acts.find(a=>a.id===id);
+  if(!act)return;
+  document.getElementById('upd-act-id').value=id;
+  document.getElementById('upd-progress').value=act.progress||0;
+  const colSel=document.getElementById('upd-col');
+  colSel.innerHTML=cols.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  colSel.value=act.colId||'todo';
+  document.getElementById('upd-note').value='';
+  document.getElementById('upd-act-info').innerHTML=`<strong style="color:var(--tx)">${act.title}</strong><br>Responsável: ${act.assignee||'—'}`;
+  openModal('modal-update-act');
+}
+
+function saveUpdAct(){
+  const id=document.getElementById('upd-act-id').value;
+  const acts=load('if_acts',SEED_ACTS);
+  const idx=acts.findIndex(a=>a.id===id);
+  if(idx<0)return;
+  const prog=Number(document.getElementById('upd-progress').value)||0;
+  const colId=document.getElementById('upd-col').value;
+  const note=document.getElementById('upd-note').value;
+  acts[idx].progress=prog;
+  acts[idx].colId=colId;
+  if(colId==='done')acts[idx].progress=100;
+  saveActs(acts);
+  addAudit('Atualizou atividade',acts[idx].title,`Progresso: ${acts[idx].progress}% | Coluna: ${getCol(colId).name}${note?' | '+note:''}`);
+  closeModal('modal-update-act');
+  renderResponsible();
+  toast('Atividade atualizada!','ok');
+}
+
+// ─── AVALIAÇÃO ───────────────────────────────────────────────────────────────
+function renderEval(){
+  const {ideas}=getData();
+  const queue=ideas.filter(i=>i.status==='avaliacao'||i.status==='ideia');
+  const el=document.getElementById('eval-queue');
+  el.innerHTML=queue.length?queue.map(i=>`
+    <div class="eval-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div>
+          <h3>${i.title}</h3>
+          <p>${i.desc||'Sem descrição.'}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px">
+            <span style="color:var(--txm)"><i class="ti ti-category"></i> ${i.category}</span>
+            ${i.sector?`<span style="color:var(--txm)"><i class="ti ti-building"></i> ${i.sector}</span>`:''}
+            ${i.matricula?`<span style="color:var(--txm)"><i class="ti ti-id-badge"></i> ${i.matricula}</span>`:''}
+            ${i.author?`<span style="color:var(--txm)"><i class="ti ti-user"></i> ${i.author}</span>`:''}
+          </div>
+        </div>
+        <button class="btn bp" style="flex-shrink:0" onclick="openEvalModal('${i.id}')"><i class="ti ti-clipboard-check"></i> Avaliar</button>
+      </div>
+    </div>`).join(''):'<div style="text-align:center;color:var(--txf);padding:40px">Nenhuma ideia aguardando avaliação.</div>';
+}
+
+let evalStars=0;
+function openEvalModal(id){
+  const {ideas}=getData();
+  const idea=ideas.find(i=>i.id===id);
+  if(!idea)return;
+  document.getElementById('eval-id').value=id;
+  document.getElementById('eval-idea-info').innerHTML=`<strong style="color:var(--tx)">${idea.title}</strong><br>${idea.desc||''}`;
+  document.getElementById('eval-comment').value=idea.comment||'';
+  document.getElementById('eval-decision').value=idea.status==='rejeitada'?'rejeitada':'aprovada';
+  evalStars=idea.score||0;
+  renderStars();
+  openModal('modal-eval');
+}
+
+function renderStars(){
+  const max=20;const step=2;
+  document.getElementById('eval-stars').innerHTML=Array.from({length:max/step},(_,i)=>{
+    const val=(i+1)*step;
+    return`<span class="star${evalStars>=val?' on':''}" onclick="setScore(${val})">${evalStars>=val?'★':'☆'}</span>`;
+  }).join('');
+}
+
+function setScore(v){evalStars=v;renderStars();}
+
+function saveEval(){
+  const id=document.getElementById('eval-id').value;
+  const ideas=load('if_ideas',SEED_IDEAS);
+  const idx=ideas.findIndex(i=>i.id===id);
+  if(idx<0)return;
+  ideas[idx].score=evalStars;
+  ideas[idx].status=document.getElementById('eval-decision').value;
+  ideas[idx].comment=document.getElementById('eval-comment').value;
+  saveIdeas(ideas);
+  addAudit('Avaliou ideia',ideas[idx].title,`Score: ${evalStars}/20 — ${ideas[idx].status}`);
+  closeModal('modal-eval');renderEval();renderIdeas();toast('Avaliação salva!','ok');
+}
+
+// ─── AUDITORIA ───────────────────────────────────────────────────────────────
+function renderAudit(){
+  const audit=load('if_audit',SEED_AUDIT);
+  const q=(document.getElementById('aus')?.value||'').toLowerCase();
+  const filtered=audit.filter(a=>!q||a.action.toLowerCase().includes(q)||a.ref.toLowerCase().includes(q)||a.user.toLowerCase().includes(q));
+  document.getElementById('audit-body').innerHTML=filtered.map(a=>`
+    <tr>
+      <td style="font-size:11px;color:var(--txf)">${new Date(a.ts).toLocaleString('pt-BR')}</td>
+      <td style="font-size:12px;color:var(--txm)">${a.user}</td>
+      <td><span class="audit-action">${a.action}</span></td>
+      <td style="font-size:12px;color:var(--tx)">${a.ref}</td>
+      <td style="font-size:11px;color:var(--txf)">${a.detail}</td>
+    </tr>`).join('')||`<tr><td colspan="5" style="text-align:center;color:var(--txf);padding:24px">Nenhum registro.</td></tr>`;
+}
+
+// ─── RELATÓRIO ───────────────────────────────────────────────────────────────
+function populateRptSel(){
+  const {ideas}=getData();
+  const sel=document.getElementById('rpt-sel');
+  sel.innerHTML='<option value="">— Selecionar projeto concluído —</option>'+
+    ideas.filter(i=>i.status==='concluida').map(i=>`<option value="${i.id}">${i.title}</option>`).join('');
+}
+
+function clearReport(){
+  document.getElementById('rpt-sel').value='';
+  document.getElementById('report-body').innerHTML='';
+  toast('Relatório limpo','ok');
+}
+
+function generateReport(){
+  const {ideas,acts}=getData();
+  const id=document.getElementById('rpt-sel').value;
+  if(!id)return toast('Selecione um projeto concluído','err');
+  const idea=ideas.find(i=>i.id===id);
+  if(!idea)return;
+  const linked=acts.filter(a=>a.ideaId===id);
+  const doneActs=linked.filter(a=>a.colId==='done').length;
+  const totalCostActs=linked.reduce((s,a)=>s+Number(a.cost||0),0);
+  const totalCost=Number(idea.cost||0)+totalCostActs;
+  const roi=Number(idea.roi||0);
+  const roiPct=totalCost>0?Math.round((roi-totalCost)/totalCost*100):0;
+  const contributors=[...new Set(linked.map(a=>a.assignee).filter(Boolean))];
+  const prog=getIdeaProgress(id,linked);
+
+  document.getElementById('report-body').innerHTML=`
+    <div class="rpt-hero">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="width:32px;height:32px;background:linear-gradient(135deg,var(--ac1),var(--ac2));border-radius:8px;display:grid;place-items:center;font-size:16px">💡</div>
+        <div>
+          <h1>${idea.title}</h1>
+          <div class="rpt-meta">
+            <span>${STATUS_BADGE[idea.status]||idea.status}</span>
+            <span>📁 ${idea.category}</span>
+            ${idea.sector?`<span>🏢 ${idea.sector}</span>`:''}
+            ${idea.matricula?`<span>🪪 ${idea.matricula}</span>`:''}
+            <span>📅 ${fmtDate(idea.created)}</span>
+            ${idea.score?`<span>⭐ ${idea.score}/20 pts</span>`:''}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rpt-kpis">
+      <div class="rpt-kpi"><div class="rpt-kpi-val">${prog}%</div><div class="rpt-kpi-lbl">Progresso</div></div>
+      <div class="rpt-kpi"><div class="rpt-kpi-val">${linked.length}</div><div class="rpt-kpi-lbl">Atividades</div></div>
+      <div class="rpt-kpi"><div class="rpt-kpi-val" style="color:var(--atx)">${fmtMoney(totalCost)}</div><div class="rpt-kpi-lbl">Custo Total</div></div>
+      <div class="rpt-kpi"><div class="rpt-kpi-val" style="color:${roiPct>=0?'var(--gtx)':'var(--rtx)'}">${roiPct>=0?'+':''}${roiPct}%</div><div class="rpt-kpi-lbl">ROI</div></div>
+    </div>
+    <div class="rpt-section"><div class="rpt-h2"><i class="ti ti-target" style="font-size:13px"></i> O Desafio</div>
+      <div class="rpt-p">${idea.desc||'O projeto surgiu da necessidade de inovação e melhoria contínua nos processos corporativos.'}</div>
+    </div>
+    <div class="rpt-section"><div class="rpt-h2"><i class="ti ti-star" style="font-size:13px"></i> Origem & Avaliação</div>
+      <div class="rpt-p">Ideia submetida por <strong style="color:var(--tx)">${idea.author||'—'}</strong>${idea.sector?` do setor <strong style="color:var(--tx)">${idea.sector}</strong>`:''}${idea.matricula?` (Matrícula: <strong style="color:var(--tx)">${idea.matricula}</strong>)`:''}. 
+      ${idea.score?`Recebeu <strong style="color:var(--ac1)">${idea.score}/20 pontos</strong> na avaliação.`:''}
+      ${idea.comment?`<br><br><em style="color:var(--txm)">"${idea.comment}"</em>`:''}
+      </div>
+    </div>
+    <div class="rpt-section"><div class="rpt-h2"><i class="ti ti-users" style="font-size:13px"></i> Equipe & Execução</div>
+      <div class="rpt-p">Projeto envolveu <strong style="color:var(--tx)">${contributors.length} colaborador(es)</strong>: ${contributors.join(', ')||'—'}.
+      Foram criadas <strong style="color:var(--tx)">${linked.length} atividade(s)</strong>, com <strong style="color:var(--gtx)">${doneActs}</strong> concluídas${linked.length?` (${Math.round(doneActs/linked.length*100)}%)`:''}. 
+      ${idea.owner?`Coordenado por <strong style="color:var(--tx)">${idea.owner}</strong>.`:''}</div>
+      ${linked.length?`<div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${linked.slice(0,6).map(a=>{const c=getCol(a.colId);return`<div style="background:var(--s2);border-radius:var(--r);padding:10px;border-left:2px solid ${c.color}"><div style="font-size:12px;font-weight:600;color:var(--card-text)">${a.title}</div><div style="font-size:11px;color:var(--card-sub);margin-top:2px">${c.name} · ${a.progress||0}%${a.assignee?' · '+a.assignee:''}</div></div>`;}).join('')}
+      </div>`:''}
+    </div>
+    <div class="rpt-section"><div class="rpt-h2"><i class="ti ti-coin" style="font-size:13px"></i> Resultado Financeiro</div>
+      <div class="rpt-p">${totalCost>0||roi>0?`
+        Investimento total: <strong style="color:var(--atx)">${fmtMoney(totalCost)}</strong>.
+        Retorno esperado: <strong style="color:var(--gtx)">${fmtMoney(roi)}</strong>.
+        ROI: <strong style="font-size:15px;font-family:'Syne',sans-serif;color:${roiPct>=0?'var(--gtx)':'var(--rtx)'}">${roiPct>=0?'+':''}${roiPct}%</strong>.
+        <br><br>${roiPct>0?'O projeto apresenta retorno positivo sobre o investimento.':'Retorno abaixo do investimento. Recomenda-se revisão.'}
+      `:'Dados financeiros não informados.'}</div>
+    </div>
+    <div class="rpt-section"><div class="rpt-h2"><i class="ti ti-check-circle" style="font-size:13px"></i> Conclusão</div>
+      <div class="rpt-p">O projeto <strong style="color:var(--tx)">"${idea.title}"</strong> foi concluído com sucesso, representando um avanço significativo em <strong style="color:var(--tx)">${idea.category}</strong>. ${roiPct>50?'O retorno sobre investimento supera as expectativas iniciais, consolidando o projeto como referência de inovação.':roiPct>0?'O projeto apresenta resultado financeiro positivo e valor estratégico.':'O projeto entrega valor qualitativo importante para a organização.'}</div>
+    </div>
+  `;
+}
+
+// ─── CONFIGURAÇÕES ──────────────────────────────────────────────────────────
+function changePass(){
+  const u=document.getElementById('cfg-user').value;
+  const old=document.getElementById('cfg-old').value;
+  const nw=document.getElementById('cfg-new').value;
+  const conf=document.getElementById('cfg-conf').value;
+  const users=load('if_users',USERS);
+  if(!users[u]||users[u].pass!==old)return toast('Senha atual incorreta','err');
+  if(nw.length<6)return toast('Nova senha muito curta','err');
+  if(nw!==conf)return toast('Senhas não coincidem','err');
+  users[u].pass=nw;saveUsers(users);toast('Senha alterada!','ok');
+}
+function resetData(){
+  ['if_ideas','if_acts','if_cols','if_audit','if_users'].forEach(k=>localStorage.removeItem(k));
+  toast('Dados limpos','ok');location.reload();
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded',()=>{
+  const theme=localStorage.getItem('if_theme')||'dark';
+  document.documentElement.setAttribute('data-theme',theme);
+  // close modals on overlay click
+  document.querySelectorAll('.overlay').forEach(ov=>{
+    ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('open')});
+  });
+});
+</script>
+</body>
+</html>
